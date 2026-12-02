@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INSERTION LAB</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head><body><div class="app"><div class="shell">
+<nav aria-label="Main"><div class="logo"><i><b style="height:9px"></b><b style="height:15px"></b><b style="height:22px"></b></i>INSERTION <span style="color:var(--o);font-weight:500">LAB</span></div>
+<button data-v="home">⌂ Home</button><button data-v="learn">▤ Learn</button><button data-v="viz">▷ Visualizer</button><button data-v="exp">⚗ Experiment</button><button data-v="ana">▥ Analyze</button><button data-v="cmp">⚖ Compare</button><button data-v="report">☰ Report</button><button data-v="plan">◈ Real-World Application</button><span class="sp"></span><button id="theme" aria-label="Toggle theme">☀</button></nav>
+
+<section class="view" id="v-home">
+<div class="hero"><div><h1>Sorting is not just about order. It’s about <em>understanding performance.</em></h1>
+<p>Explore Insertion Sort through interactive visualization, real-time experiments, and empirical analysis.</p>
+<button class="btn p" data-go="learn">▶ Start Exploring →</button> <button class="btn" data-go="exp">⚗ Run an Experiment</button></div>
+<div class="stage"><span class="code-ic">&lt;/&gt;</span><div class="note">Insert <b>5</b> at its correct position</div>
+<div class="slab"><div class="b" style="height:100px;background:#9c7f75;animation-delay:0s">9</div><div class="b k" style="height:128px">5</div><div class="b" style="height:96px;background:#ff8a52;animation-delay:.4s">7</div><div class="b" style="height:66px;background:#6c5f5a;animation-delay:.8s">3</div><div class="b" style="height:100px;background:#ff6a2b;animation-delay:1.2s">8</div><div class="b" style="height:56px;background:#4b4543;animation-delay:1.6s">1</div></div>
+<div class="tc">Time Complexity<b>O(n²)</b><svg viewBox="0 0 120 50"><path d="M4 46C40 44 70 36 116 6" stroke="#ff5a1f" fill="none" stroke-width="2"/><circle cx="116" cy="6" r="3" fill="#ff5a1f"/></svg></div></div></div>
+<div class="cards">
+<div class="sc"><span class="n">01</span><h3>Implement</h3><p>Explore the Insertion Sort algorithm and count comparisons &amp; shifts.</p><span class="ill">💻</span><button class="btn d" data-go="viz">Learn More →</button></div>
+<div class="sc"><span class="n">02</span><h3>Experiment</h3><p>Run experiments for n = 100 to 5,000 with different inputs.</p><span class="ill">⚗️</span><button class="btn d" data-go="exp">Run Now →</button></div>
+<div class="sc dk"><span class="n">03</span><h3>Analyze</h3><p>Plot results and compare with O(n) and O(n²).</p><span class="ill">📈</span><button class="btn" data-go="ana">View Charts →</button></div>
+<div class="sc"><span class="n">04</span><h3>Report</h3><p>Generate a professional report with findings.</p><span class="ill">📊</span><button class="btn d" data-go="report">Generate Report →</button></div></div>
+<div class="bar"><span><b>🎓</b>Learn Algorithm in Depth</span><span><b>⚡</b>See Real Performance with Data</span><span><b>▥</b>Compare Insertion &amp; Merge Sort</span><span><b>🏆</b>Get Professional Report</span></div></section>
+
+<section class="view pg" id="v-learn"><h2>Understanding <em>Insertion Sort</em></h2><p class="sub rtl">الخوارزمية تبني جزءاً مرتباً من المصفوفة عنصراً بعد عنصر، مثل ترتيب أوراق اللعب في اليد.</p>
+<div class="grid2"><div>
+<details open class="rtl"><summary>1. يعني إيه Sorting؟</summary>ببساطة، الـ Sorting يعني إننا بنرتب مجموعة من العناصر بترتيب معين، زي إننا نرتب أرقام من الأصغر للأكبر (Ascending Order)، أو من الأكبر للأصغر (Descending Order).
+
+طب ليه بنعمل كده؟
+
+علشان لما البيانات تكون مرتبة، بيكون أسهل علينا نبحث فيها، ونقارن بينها، ونتعامل معاها.
+
+مثال: لو عندنا درجات الطلاب، ممكن نرتبها من الأعلى للأقل علشان نعرف مين جاب أعلى درجة.</details>
+<details open class="rtl"><summary>كيف تعمل؟</summary><ol><li>ابدأ من <b>i = 1</b>؛ الجزء <span class="mono">[0..i-1]</span> مرتب.</li><li>خذ <b>key = arr[i]</b>.</li><li>اختبر <b>j = i-1</b> نحو اليسار: طالما <span class="mono">arr[j] &gt; key</span> أزِح arr[j] يميناً (Shift).</li><li>ضع key في الموضع الفارغ (Insertion).</li></ol></details>
+<details class="rtl"><summary>تشبيه من الحياة</summary>ترتيب المهام اليومية والأسبوعية بناءا علي وقت المهمه وأهميتها</details>
+<details class="rtl"><summary>لماذا هذه التعقيدات؟</summary>Best: المصفوفة مرتبة فكل عنصر يقارن مرة واحدة = n−1 مقارنة ⇒ O(n). Worst: كل عنصر يُزاح عبر كل السابقين ⇒ n(n−1)/2 إزاحة ⇒ O(n²). Average: نصف ذلك تقريباً، وما زال O(n²). المساحة O(1) لأن الترتيب in-place.</details>
+<details class="rtl"><summary>المزايا والعيوب</summary>مزايا: بسيطة، مستقرة، in-place، ممتازة للمصفوفات الصغيرة أو شبه المرتبة، online. عيوب: بطيئة O(n²) للمدخلات الكبيرة العشوائية.</details></div>
+<div><pre>for i = 1 to n - 1:
+    key = arr[i]
+    j = i - 1
+    while j >= 0 and arr[j] > key:
+        arr[j + 1] = arr[j]   // shift
+        j = j - 1
+    arr[j + 1] = key          // insert</pre><br>
+<table><tr><th>Case</th><th>Input</th><th>Time</th></tr><tr><td>Best</td><td>Sorted</td><td class="n">O(n)</td></tr><tr><td>Average</td><td>Random</td><td class="n">O(n²)</td></tr><tr><td>Worst</td><td>Reverse</td><td class="n">O(n²)</td></tr><tr><td>Space</td><td>—</td><td class="n">O(1)</td></tr></table><br>
+<div class="warn"><b>Counting rules:</b> Comparison = each evaluation of <span class="mono">arr[j] &gt; key</span> (j ≥ 0 only). Shift = each <span class="mono">arr[j+1] = arr[j]</span>; the final key placement is not a shift.</div></div></div></section>
+
+<section class="view pg" id="v-viz"><h2>Interactive <em>Visualizer</em></h2><p class="sub">Every frame is produced by the real algorithm, step by step.</p>
+<div class="ctl"><input type="text" id="arrIn" value="9, 5, 7, 3, 8, 1" aria-label="Custom array" size="26"><button class="btn" id="vSet">Use array</button><label>Size <input type="number" id="vN" min="2" max="40" value="12" style="width:70px"></label><button class="btn" id="vRnd">🎲 Random</button></div>
+<div class="ctl"><button class="btn p" id="vPlay">▶ Start</button><button class="btn" id="vStep">⏭ Step</button><button class="btn" id="vReset">↺ Reset</button><label>Speed <input type="range" id="vSp" min="1" max="10" value="6"></label><span id="vErr" style="color:var(--od)"></span></div>
+<div class="grid2"><div><div class="bars" id="bars"></div><div class="lg"><span><i style="background:var(--d2)"></i>Sorted</span><span><i style="background:var(--o)"></i>Key</span><span><i style="background:var(--ob)"></i>Compared</span><span><i style="background:#ffb48a"></i>Shifted</span></div><br><div class="msg" id="vMsg"></div></div><div><div class="code" id="vCode"></div></div></div>
+<div class="st"><div><small>Step</small><b id="sS">0</b></div><div><small>Comparisons</small><b id="sC">0</b></div><div><small>Shifts</small><b id="sH">0</b></div><div><small>Size</small><b id="sN">0</b></div><div><small>Key</small><b id="sK">–</b></div><div><small>Status</small><b id="sT" style="font-size:16px">Ready</b></div></div><div id="vSum"></div></section>
+
+<section class="view pg" id="v-exp"><h2>Experiment <em>Lab</em></h2><p class="sub">Real executions with <span class="mono">performance.now()</span>: 1 warm-up + 5 timed runs on fresh copies, median reported. Generation and copying are outside the timer.</p>
+<div class="grid2"><div class="box"><b>Distribution</b><div class="ctl" id="cD"></div><b>Algorithm</b><div class="ctl"><select id="cA" aria-label="Algorithm"><option value="both">Both</option><option value="ins">Insertion Sort</option><option value="mrg">Merge Sort</option></select></div></div>
+<div class="box"><b>Input sizes (100–5,000)</b><div class="ctl" id="cS"></div><div class="ctl"><input type="number" id="cu" min="100" max="5000" placeholder="Custom" style="width:110px"><button class="btn" id="cuB">+ Add</button></div></div></div>
+<div class="ctl"><button class="btn p" id="run" style="font-size:15px;padding:14px 28px">RUN EXPERIMENT</button><button class="btn" id="csv">⇩ CSV</button><button class="btn" id="clr">Reset results</button><select id="fl" aria-label="Filter"><option value="">All distributions</option><option>sorted</option><option>reverse</option><option>random</option></select></div>
+<div class="prog"><i id="pg"></i></div><p id="pt" class="sub" style="margin:6px 0 12px"></p><div id="tb"></div></section>
+
+<section class="view pg" id="v-ana"><h2>Data <em>Analysis</em></h2><p class="sub">Charts are drawn from the collected results only.</p><div class="ctl"><label>Distribution for charts 2 &amp; 5 <select id="aD"><option>random</option><option>sorted</option><option>reverse</option></select></label></div><div id="an"></div></section>
+
+<section class="view pg" id="v-cmp"><h2>Insertion vs <em>Merge Sort</em></h2><p class="sub">Both algorithms are implemented and run on identical datasets.</p>
+<div class="grid2"><table><tr><th>Property</th><th>Insertion</th><th>Merge</th></tr><tr><td>Best</td><td class="n">O(n)</td><td class="n">O(n log n)</td></tr><tr><td>Average</td><td class="n">O(n²)</td><td class="n">O(n log n)</td></tr><tr><td>Worst</td><td class="n">O(n²)</td><td class="n">O(n log n)</td></tr><tr><td>Space</td><td class="n">O(1)</td><td class="n">O(n)</td></tr><tr><td>Stable</td><td>Yes</td><td>Yes</td></tr></table>
+<div class="box"><b>Counting definitions</b><p>Insertion: comparisons = <span class="mono">arr[j] &gt; key</span>; moves = shifts.<br>Merge: comparisons = element-vs-element tests in merge; moves = writes to the auxiliary buffer plus copy-back writes.<br>Operation counts are not directly equal units; compare trends, not absolute values.</p><p><b>When to use:</b> Insertion for tiny or nearly-sorted data and low memory. Merge for large or unpredictable data. On very small n, timing is dominated by noise and constant factors, so Insertion Sort can be as fast or faster.</p></div></div><br><div id="cp"></div></section>
+
+<section class="view pg" id="v-plan"><h2>Smart Daily <em>Planner</em></h2><p class="sub">Organize Your Day. Let Smart Sorting Handle the Order. Every insertion below runs the real Insertion Sort on your tasks.</p>
+<div class="st" id="pS"></div>
+<div class="grid2"><div class="box"><b id="fT">Add task</b><div class="f"><input type="text" id="tT" placeholder="Task title" aria-label="Title" style="grid-column:1/-1"><input type="text" id="tD" placeholder="Description" aria-label="Description" style="grid-column:1/-1"><input type="date" id="tDt" aria-label="Due date"><input type="time" id="tTm" aria-label="Due time"><select id="tP" aria-label="Priority"><option>High</option><option selected>Medium</option><option>Low</option></select><select id="tC" aria-label="Category"><option>Study</option><option>Work</option><option>Personal</option><option>Other</option></select></div>
+<div class="ctl"><button class="btn p" id="tS">Add task</button><button class="btn" id="tX" style="display:none">Cancel</button><span id="tE" style="color:var(--od)"></span></div></div>
+<div class="box"><div class="ctl" id="pTabs"></div><div class="ctl"><input type="text" id="pQ" placeholder="Search tasks…" aria-label="Search"><select id="pCat" aria-label="Category filter"><option value="">All categories</option><option>Study</option><option>Work</option><option>Personal</option><option>Other</option></select><select id="pSo" aria-label="Sort by"><option value="comb">Sort: Priority + Due</option><option value="due">Sort: Due date</option><option value="prio">Sort: Priority</option></select></div><div id="pL"></div></div></div>
+<div class="box" id="xp" style="margin:20px 0"><b>EXPLAIN HOW IT SORTED</b> <span id="xl" class="tag" style="margin-left:8px"></span>
+<div class="ctl"><button class="btn p" id="xPl">▶ Play</button><button class="btn" id="xN">⏭ Next Step</button><button class="btn" id="xR">↺ Reset</button><label>Speed <input type="range" id="xSp" min="1" max="10" value="6"></label></div><div id="xb"></div></div>
+<div class="box dk"><h3 style="margin-bottom:8px">FROM THEORY TO REAL LIFE</h3><ul class="ins"><li><b>Small collections:</b> a day has tens of tasks, so O(n²) is negligible and the O(1) extra memory and tiny constant factors win.</li><li><b>Insert into a sorted list:</b> a new task is the key; only tasks later than it shift. If it belongs at the end, it costs one comparison and zero shifts.</li><li><b>Nearly sorted data:</b> cost is about n − 1 comparisons plus one shift per out-of-order pair, so few displaced tasks means near-linear work.</li><li><b>Worst case O(n²):</b> a task that must go first is compared with and shifts past every task; a fully reversed list needs n(n−1)/2 shifts, as in the numeric Visualizer.</li><li><b>Large systems:</b> millions of records use O(n log n) sorts (merge sort, Timsort which still uses insertion sort on short runs) or indexed structures.</li></ul><button class="btn p" id="xGo">EXPLORE THE ALGORITHM IN ACTION</button></div></section>
+<section class="view pg" id="v-report"><div class="ctl noprint"><button class="btn p" id="pdf">🖨 Export PDF (Print)</button><span id="pdfm" class="sub" style="margin:0"></span><button class="btn" id="csv2">⇩ CSV</button></div><div id="rep"></div></section>
+</div></div>
+<script src="app.js"></script></body></html>
