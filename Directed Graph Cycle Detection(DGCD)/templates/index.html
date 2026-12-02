@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Cycle Detection with DFS</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              walnut: "#582f0e",
+              saddle: "#7f4f24",
+              toffee: "#936639",
+              camel: "#a68a64",
+              khaki: "#b6ad90",
+              sage: "#c2c5aa",
+              "sage-dark": "#a4ac86",
+              olive: "#656d4a",
+              ebony: "#414833",
+              "charcoal-brown": "#333d29",
+            },
+          },
+        },
+      };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div
+        class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2"
+      >
+        <span class="font-bold text-lg">DFS Cycle Detector</span>
+
+        <div class="flex gap-4 text-sm">
+          <a href="#visualizer">Visualizer</a>
+          <a href="#learn">How it works</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="max-w-6xl mx-auto px-4 pt-8 pb-4">
+      <h1 class="text-3xl font-bold">
+        Directed Graph Cycle Detection Using DFS
+      </h1>
+
+      <p class="mt-2 max-w-3xl">
+        A directed graph contains a cycle if you can follow its edges and return
+        to a vertex you have already visited. For example, A → B → C → A. Enter
+        a graph below to run DFS and follow its steps. The algorithm runs in
+        Python on the Flask server.
+      </p>
+    </header>
+
+    <main
+      id="visualizer"
+      class="max-w-6xl mx-auto px-4 pb-8 grid gap-6 lg:grid-cols-3"
+    >
+      <section class="lg:col-span-2">
+        <div id="cy" class="graph-box"></div>
+
+        <div class="legend">
+          <span>
+            <i class="dot dot-white"></i>
+            WHITE: unvisited
+          </span>
+
+          <span>
+            <i class="dot dot-gray"></i>
+            GRAY: active on the DFS path
+          </span>
+
+          <span>
+            <i class="dot dot-black"></i>
+            BLACK: fully processed
+          </span>
+
+          <span>
+            <i class="line line-current"></i>
+            edge being explored
+          </span>
+
+          <span>
+            <i class="line line-cycle"></i>
+            back edge / cycle
+          </span>
+        </div>
+
+        <div class="controls">
+          <button id="prev-btn" class="btn" disabled>Previous</button>
+          <button id="play-btn" class="btn btn-main" disabled>Play</button>
+          <button id="pause-btn" class="btn" disabled>Pause</button>
+          <button id="next-btn" class="btn" disabled>Next</button>
+          <button id="reset-btn" class="btn" disabled>Reset</button>
+
+          <span id="step-counter" class="step-counter">Step 0 / 0</span>
+        </div>
+
+        <div class="explain">
+          <h2>What just happened?</h2>
+          <p id="step-text">Enter a graph and press "Run Algorithm".</p>
+          <p id="cycle-result" class="cycle-result hidden"></p>
+        </div>
+      </section>
+
+      <aside>
+        <h2 class="section-title">Graph input</h2>
+
+        <p class="text-sm mb-2">
+          Enter one vertex per line using the format
+          <code>vertex: neighbors</code>. Separate neighbors with spaces or
+          commas. Use <code>E:</code> for a vertex with no outgoing edges. For
+          example, <code>A: B</code> represents the edge A → B.
+        </p>
+
+        <textarea
+          id="graph-input"
+          rows="8"
+          spellcheck="false"
+          placeholder="A: B&#10;B: C&#10;C: A"
+        ></textarea>
+
+        <p id="error-box" class="error-box hidden"></p>
+
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button id="run-btn" class="btn btn-main">Run Algorithm</button>
+          <button id="clear-btn" class="btn">Clear</button>
+        </div>
+
+        <label for="sample-select" class="block mt-4 text-sm font-semibold">
+          Load a sample graph
+        </label>
+
+        <select id="sample-select">
+          <option value="">Choose a sample...</option>
+          <option value="acyclic">1. No cycle</option>
+          <option value="cycle">2. One cycle</option>
+          <option value="components">3. Disconnected, one cycle</option>
+        </select>
+
+        <h2 class="section-title mt-6">Current state</h2>
+
+        <table class="state-table">
+          <thead>
+            <tr>
+              <th>Vertex</th>
+              <th>Color</th>
+              <th>Parent</th>
+            </tr>
+          </thead>
+
+          <tbody id="state-body"></tbody>
+        </table>
+      </aside>
+    </main>
+
+    <section id="learn" class="learn">
+      <div class="max-w-6xl mx-auto px-4 py-8 grid gap-6 md:grid-cols-2">
+        <div>
+          <h2 class="text-xl font-bold mb-2">The three-color system</h2>
+
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>WHITE</b>: the vertex has not been visited yet.</li>
+            <li>
+              <b>GRAY</b>: the vertex has been discovered and its DFS call is
+              still active.
+            </li>
+            <li>
+              <b>BLACK</b>: the vertex and its reachable vertices have been
+              fully processed.
+            </li>
+          </ul>
+
+          <p class="mt-3">
+            When DFS follows an edge u → v and v is GRAY, v is an ancestor of u
+            on the current path. The parent pointers give the path from v to u,
+            and the edge u → v closes the cycle.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold mb-2">Complexity</h2>
+
+          <p>
+            <b>Time: O(V + E).</b> Each vertex is visited once, and each edge is
+            checked once.
+          </p>
+
+          <p class="mt-2">
+            <b>Space: O(V + E).</b> This includes the adjacency list, color and
+            parent maps, and the recursion stack, which can grow to O(V).
+          </p>
+
+          <p class="mt-2 text-sm">
+            The algorithm returns the first cycle it finds. It does not
+            necessarily return the shortest one.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-sm py-4">
+      University project: Directed Graph Cycle Detection using DFS
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
